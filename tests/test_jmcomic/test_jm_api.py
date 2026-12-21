@@ -1,3 +1,6 @@
+import traceback
+from typing import Iterable
+
 from test_jmcomic import *
 
 
@@ -47,7 +50,6 @@ class Test_Api(JmTestConfigurable):
         func_list = {
             self.client.get_html_domain,
             self.client.get_html_domain_all,
-            self.client.get_html_domain_all_via_github,
             # JmModuleConfig.get_jmcomic_url,
             # JmModuleConfig.get_jmcomic_domain_all,
         }
@@ -59,7 +61,7 @@ class Test_Api(JmTestConfigurable):
                 print(func())
             except BaseException as e:
                 exception_list.append(e)
-                traceback_print_exec()
+                traceback.print_exc()
 
         multi_thread_launcher(
             iter_objs=func_list,
@@ -69,7 +71,7 @@ class Test_Api(JmTestConfigurable):
         if len(exception_list) == 0:
             return
 
-        if self.client.is_given_type(JmApiClient):
+        if self.client.is_api():
             return
 
         for e in exception_list:

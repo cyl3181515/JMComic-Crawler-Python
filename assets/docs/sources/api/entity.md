@@ -8,4 +8,11 @@
       - JmPhotoDetail
       - JmImageDetail
       - JmPageContent
+      - JmAlbumComment
+      - JmAlbumCommentPage
       - JmSearchPage
+      - JmFavoritePage
+      - JmWeekPage
+      - JmSerializationPage
+      - JmWatchListPage
+      - JmTrackingPage
